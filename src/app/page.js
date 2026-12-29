@@ -67,17 +67,26 @@ export default async function DashboardPage() {
     <AppShell profile={profile}>
       <div className="space-y-6">
         <div className="rounded-3xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-400 p-6 text-white shadow-md shadow-sky-200">
-          <div className="text-xs font-semibold uppercase tracking-wider text-sky-100">
-            IslandRock Water Station
+          <div className="flex items-center gap-4">
+            <div
+              className="island-rock-mark h-14 w-14 rounded-2xl border-white/50 shadow-lg"
+              role="img"
+              aria-label="Island Rock logo"
+            />
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-sky-100">
+                Island Rock Water Station
+              </div>
+              <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">
+                Kamusta, {profile.full_name}! 👋
+              </h1>
+              <p className="mt-1 text-sm text-sky-50">
+                {isOwner
+                  ? "Here's how the station is doing today and this month."
+                  : "Ready to log today's attendance, orders, and gallons."}
+              </p>
+            </div>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold mt-1">
-            Kamusta, {profile.full_name}! 👋
-          </h1>
-          <p className="text-sm text-sky-50 mt-1">
-            {isOwner
-              ? "Here's how the station is doing today and this month."
-              : "Ready to log today's attendance, orders, and gallons."}
-          </p>
         </div>
 
         {/* Daily Ops Cards (Visible to both Encoder & Owner) */}

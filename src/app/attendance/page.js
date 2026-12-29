@@ -19,7 +19,9 @@ export default async function AttendancePage() {
       .order('full_name', { ascending: true }),
     supabase
       .from('attendance')
-      .select('id, employee_id, work_date, status, day_fraction, covering_for_id, notes')
+      .select(
+        'id, employee_id, work_date, status, day_fraction, morning_in, morning_out, afternoon_in, afternoon_out, covering_for_id, notes'
+      )
       .eq('work_date', today),
   ]);
 

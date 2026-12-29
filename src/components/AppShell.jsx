@@ -52,11 +52,9 @@ export default function AppShell({ profile, children }) {
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-white/90 backdrop-blur border-r border-sky-100 z-30">
         <div className="h-16 flex items-center gap-3 px-5 border-b border-sky-100">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shadow-sky-200">
-            💧
-          </div>
+          <div className="island-rock-mark h-10 w-10 rounded-2xl" role="img" aria-label="Island Rock logo" />
           <div>
-            <div className="font-extrabold text-slate-900 leading-tight tracking-tight">IslandRock</div>
+            <div className="font-extrabold text-slate-900 leading-tight tracking-tight">Island Rock</div>
             <div className="text-xs font-medium text-sky-600 capitalize">{role} Mode</div>
           </div>
         </div>
@@ -107,11 +105,9 @@ export default function AppShell({ profile, children }) {
           >
             <Menu className="w-5 h-5" />
           </button>
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 text-white flex items-center justify-center text-sm shadow-sm shadow-sky-200">
-            💧
-          </div>
+          <div className="island-rock-mark h-8 w-8 rounded-xl" role="img" aria-label="Island Rock logo" />
           <div>
-            <div className="font-extrabold text-sm text-slate-900 leading-tight">IslandRock</div>
+            <div className="font-extrabold text-sm text-slate-900 leading-tight">Island Rock</div>
             <div className="text-[11px] font-medium text-sky-600 capitalize">{role} Mode</div>
           </div>
         </div>
@@ -135,11 +131,9 @@ export default function AppShell({ profile, children }) {
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-sky-100">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-500 text-white flex items-center justify-center text-base shadow-sm shadow-sky-200">
-              💧
-            </div>
+            <div className="island-rock-mark h-9 w-9 rounded-2xl" role="img" aria-label="Island Rock logo" />
             <div>
-              <div className="font-extrabold text-slate-900 leading-tight">IslandRock</div>
+              <div className="font-extrabold text-slate-900 leading-tight">Island Rock</div>
               <div className="text-xs font-medium text-sky-600 capitalize">{role} Mode</div>
             </div>
           </div>

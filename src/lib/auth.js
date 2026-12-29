@@ -3,25 +3,27 @@ import { createClient } from '@/lib/supabase/server';
 
 export async function getSessionProfile() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: { claims }, error } = await supabase.auth.getClaims();
 
-  if (!user) {
+  if (error) {
+    throw error;
+  }
+
+  if (!claims?.sub) {
     return null;
   }
 
   const { data: profile } = await supabase
     .from('profiles')
     .select('id, full_name, role')
-    .eq('id', user.id)
+    .eq('id', claims.sub)
     .single();
 
   if (!profile) {
     return null;
   }
 
-  return { user, profile };
+  return { user: { id: claims.sub }, profile };
 }
 
 export async function requireStaff() {

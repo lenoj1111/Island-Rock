@@ -149,8 +149,12 @@ create table if not exists public.attendance (
   id uuid primary key default gen_random_uuid(),
   employee_id uuid not null references public.employees(id) on delete cascade,
   work_date date not null,
-  status text not null check (status in ('present', 'absent', 'on_leave')),
+  status text not null check (status in ('present', 'in_progress', 'absent', 'on_leave')),
   day_fraction numeric(4,2) not null default 1.00 check (day_fraction >= 0 and day_fraction <= 2.00),
+  morning_in time,
+  morning_out time,
+  afternoon_in time,
+  afternoon_out time,
   daily_rate_snapshot numeric(10,2),
   bonus_amount numeric(10,2) not null default 0.00,
   rate_override_reason text,
@@ -159,7 +163,13 @@ create table if not exists public.attendance (
   recorded_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   constraint attendance_unique_emp_date unique (employee_id, work_date),
-  constraint attendance_no_self_cover check (covering_for_id is null or covering_for_id <> employee_id)
+  constraint attendance_no_self_cover check (covering_for_id is null or covering_for_id <> employee_id),
+  constraint attendance_morning_pair_check check (
+    morning_out is null or (morning_in is not null and morning_out > morning_in)
+  ),
+  constraint attendance_afternoon_pair_check check (
+    afternoon_out is null or (afternoon_in is not null and afternoon_out > afternoon_in)
+  )
 );
 
 alter table public.attendance enable row level security;
@@ -190,11 +200,25 @@ set search_path = public
 as $$
 declare
   v_default_rate numeric(10,2);
+  v_completed_periods integer;
 begin
   if new.status in ('absent', 'on_leave') then
-    new.daily_rate_snapshot := 0.00;
     new.day_fraction := 0.00;
-  elsif new.status = 'present' then
+    new.daily_rate_snapshot := 0.00;
+  elsif new.morning_in is not null
+     or new.morning_out is not null
+     or new.afternoon_in is not null
+     or new.afternoon_out is not null then
+    v_completed_periods :=
+      (case when new.morning_in is not null and new.morning_out is not null then 1 else 0 end)
+      + (case when new.afternoon_in is not null and new.afternoon_out is not null then 1 else 0 end);
+    new.day_fraction := v_completed_periods * 0.50;
+    new.status := case when v_completed_periods > 0 then 'present' else 'in_progress' end;
+  elsif new.status = 'in_progress' then
+    new.day_fraction := 0.00;
+  end if;
+
+  if new.status = 'present' then
     if new.daily_rate_snapshot is null
        or (tg_op = 'UPDATE' and old.status <> 'present' and new.daily_rate_snapshot = 0.00) then
       select default_daily_rate into v_default_rate

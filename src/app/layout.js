@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: 'IslandRock Water Station',
+  title: 'Island Rock Water Station',
   description: 'Water Refilling Station Management System',
   manifest: '/manifest.json',
 };

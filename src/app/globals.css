@@ -19,6 +19,17 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+.island-rock-mark {
+  flex: 0 0 auto;
+  border: 1px solid rgb(20 78 91 / 16%);
+  background-color: #d7f0f3;
+  background-image: url('/island-rock-login.png');
+  background-position: center 15%;
+  background-repeat: no-repeat;
+  background-size: 220% 220%;
+  box-shadow: 0 4px 12px rgb(18 92 111 / 12%);
+}
+
 input,
 select,
 textarea {

@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database updates
+
+For an existing Supabase project, apply each new SQL file in `supabase/migrations/` using the Supabase SQL Editor before deploying code that depends on it. The attendance time-punch migration adds the Morning/Afternoon time fields and payroll calculation.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
